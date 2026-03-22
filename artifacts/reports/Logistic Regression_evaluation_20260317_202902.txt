@@ -1,0 +1,31 @@
+
+============================================================
+MODEL EVALUATION REPORT
+============================================================
+Model: Logistic Regression
+Date: 2026-03-17 20:29:02
+Dataset: Test Set
+Samples: 150 (Default Rate: 19.33%)
+============================================================
+
+OVERALL STATUS: FAILED
+
+DISCRIMINATION METRICS:
+  AUC:  0.5996
+  Gini: 0.1992
+  KS:   0.2240
+
+CALIBRATION METRICS:
+  Brier Score: 0.2370
+  H-L p-value: 0.0000
+
+STABILITY METRICS:
+  PSI: 0.0596 (Stable - No significant change)
+
+FAILED CHECKS:
+  - Discrimination: auc
+  - Discrimination: gini
+  - Discrimination: ks
+  - Calibration: hosmer_lemeshow
+  - Calibration: mean_calibration
+============================================================

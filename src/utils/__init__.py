@@ -1,0 +1,116 @@
+"""
+Utilities Module
+================
+
+Common utilities for credit risk modeling.
+"""
+
+from src.utils.constants import (
+    RANDOM_SEED,
+    ModelType,
+    ModelStatus,
+    ModelTier,
+    PerformanceThresholds,
+    ScorecardDefaults,
+    Paths,
+    MetricNames,
+)
+from src.utils.logger import (
+    get_logger,
+    get_audit_logger,
+    log_function_call,
+    audit_log,
+)
+from src.utils.helpers import (
+    set_random_seed,
+    load_config,
+    save_config,
+    get_timestamp,
+    generate_model_id,
+    calculate_gini_from_auc,
+    calculate_auc_from_gini,
+    ensure_directory,
+)
+from src.utils.exceptions import (
+    CreditRiskBaseException,
+    DataException,
+    DataLoadError,
+    DataValidationError,
+    InsufficientDataError,
+    MissingColumnError,
+    DataQualityError,
+    FeatureException,
+    FeatureEngineeringError,
+    WOEBinningError,
+    LowInformationValueError,
+    HighCorrelationError,
+    HighVIFError,
+    ModelException,
+    ModelTrainingError,
+    ModelNotFoundError,
+    ModelPerformanceError,
+    ModelConvergenceError,
+    ValidationException,
+    ModelValidationError,
+    StabilityError,
+    ConfigurationException,
+    ConfigLoadError,
+    ConfigValidationError,
+    RegulatoryException,
+    FairLendingViolationError,
+    DocumentationError,
+)
+
+__all__ = [
+    # Constants
+    "RANDOM_SEED",
+    "ModelType",
+    "ModelStatus", 
+    "ModelTier",
+    "PerformanceThresholds",
+    "ScorecardDefaults",
+    "Paths",
+    "MetricNames",
+    # Logger
+    "get_logger",
+    "get_audit_logger",
+    "log_function_call",
+    "audit_log",
+    # Helpers
+    "set_random_seed",
+    "load_config",
+    "save_config",
+    "get_timestamp",
+    "generate_model_id",
+    "calculate_gini_from_auc",
+    "calculate_auc_from_gini",
+    "ensure_directory",
+    # Exceptions
+    "CreditRiskBaseException",
+    "DataException",
+    "DataLoadError",
+    "DataValidationError",
+    "InsufficientDataError",
+    "MissingColumnError",
+    "DataQualityError",
+    "FeatureException",
+    "FeatureEngineeringError",
+    "WOEBinningError",
+    "LowInformationValueError",
+    "HighCorrelationError",
+    "HighVIFError",
+    "ModelException",
+    "ModelTrainingError",
+    "ModelNotFoundError",
+    "ModelPerformanceError",
+    "ModelConvergenceError",
+    "ValidationException",
+    "ModelValidationError",
+    "StabilityError",
+    "ConfigurationException",
+    "ConfigLoadError",
+    "ConfigValidationError",
+    "RegulatoryException",
+    "FairLendingViolationError",
+    "DocumentationError",
+]

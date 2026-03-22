@@ -1,0 +1,87 @@
+# Credit Risk Model Configuration
+# Aligned with Basel II/III/IV and SR 11-7 Guidelines
+
+project:
+  name: "credit_risk_pd_model"
+  version: "1.0.0"
+  description: "Probability of Default Model for Retail Portfolio"
+  author: "Model Development Team"
+  created_date: "2024-01-01"
+  
+model_governance:
+  model_tier: 1  # 1=Critical, 2=Significant, 3=Limited
+  model_owner: "Credit Risk Analytics"
+  model_validator: "Model Risk Management"
+  review_frequency: "Annual"
+  regulatory_framework: ["Basel III", "IFRS 9", "SR 11-7"]
+
+target_definition:
+  target_variable: "default_flag"
+  default_definition: "90+ DPD within 12 months"
+  observation_window_months: 12
+  performance_window_months: 12
+  
+data_requirements:
+  minimum_samples: 50000
+  minimum_defaults: 2500
+  minimum_default_rate: 0.02
+  train_test_split: 0.7
+  validation_split: 0.15
+  holdout_split: 0.15
+  
+model_settings:
+  primary_model: "logistic_regression"
+  challenger_models: 
+    - "xgboost"
+    - "lightgbm"
+  
+  logistic_regression:
+    solver: "lbfgs"
+    max_iter: 1000
+    C: 1.0
+    class_weight: "balanced"
+    
+  xgboost:
+    n_estimators: 200
+    max_depth: 4
+    learning_rate: 0.05
+    min_child_weight: 50
+    subsample: 0.8
+    colsample_bytree: 0.8
+    scale_pos_weight: "auto"
+    early_stopping_rounds: 50
+    
+  lightgbm:
+    n_estimators: 200
+    max_depth: 4
+    learning_rate: 0.05
+    num_leaves: 15
+    min_data_in_leaf: 100
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    is_unbalance: true
+
+scorecard_settings:
+  target_score: 600
+  target_odds: 50
+  pdo: 20  # Points to Double Odds
+  min_score: 300
+  max_score: 900
+
+performance_thresholds:
+  # Discrimination Metrics
+  min_gini: 0.40
+  min_auc: 0.70
+  min_ks: 0.30
+  
+  # Calibration Metrics
+  max_hosmer_lemeshow_pvalue: 0.05
+  max_brier_score: 0.25
+  
+  # Stability Metrics
+  max_psi: 0.10  # <0.1 stable, 0.1-0.25 moderate, >0.25 significant
+  max_csi: 0.10  # Characteristic Stability Index
+  
+  # Regulatory Metrics
+  min_accuracy_ratio: 0.35
+  max_concentration_top_decile: 0.60

@@ -1,0 +1,84 @@
+# Feature Engineering Configuration for Credit Risk
+
+feature_engineering:
+  woe_binning:
+    min_bin_size: 0.05  # 5% minimum per bin
+    max_bins: 10
+    monotonic_trend: "auto_asc_desc"
+    min_iv: 0.02  # Minimum Information Value
+    
+  missing_value_treatment:
+    numerical_strategy: "median"
+    categorical_strategy: "mode"
+    missing_indicator: true
+    max_missing_threshold: 0.70  # Drop if >70% missing
+
+feature_categories:
+  demographic:
+    - age
+    - gender
+    - marital_status
+    - dependents
+    - education_level
+    - employment_type
+    - years_at_current_job
+    
+  financial:
+    - annual_income
+    - monthly_income
+    - debt_to_income_ratio
+    - existing_liabilities
+    - monthly_expenses
+    - savings_balance
+    
+  credit_bureau:
+    - credit_score
+    - num_credit_accounts
+    - num_active_accounts
+    - total_credit_limit
+    - credit_utilization
+    - num_inquiries_6m
+    - num_delinquencies_12m
+    - months_since_last_delinquency
+    - worst_delinquency_status
+    - public_records
+    - bankruptcies
+    
+  loan_specific:
+    - loan_amount
+    - loan_purpose
+    - loan_term_months
+    - interest_rate
+    - loan_to_income_ratio
+    - collateral_value
+    - ltv_ratio
+    
+  behavioral:
+    - account_age_months
+    - avg_monthly_balance
+    - num_transactions_3m
+    - payment_history_score
+    - overdraft_frequency
+    
+feature_selection:
+  methods:
+    - "iv_selection"      # Information Value > 0.02
+    - "correlation_filter" # Remove if correlation > 0.7
+    - "vif_filter"        # Remove if VIF > 5
+    - "stepwise_selection"
+    
+  iv_thresholds:
+    useless: 0.02
+    weak: 0.1
+    medium: 0.3
+    strong: 0.5
+    
+  max_features: 15  # Regulatory preference for interpretability
+  
+excluded_features:
+  - customer_id
+  - application_id
+  - application_date
+  - zip_code  # Fair lending concerns
+  - race      # Prohibited
+  - religion  # Prohibited
